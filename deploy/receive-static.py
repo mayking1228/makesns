@@ -20,7 +20,7 @@ from urllib.parse import urlsplit, unquote
 BASE = Path('/opt/makesns')
 MAX_ARCHIVE = 64 * 1024 * 1024
 MAX_TOTAL = 256 * 1024 * 1024
-LANGS = ('en', 'ko', 'ja', 'es', 'ms', 'pt-BR', 'id', 'tr')
+LANGS = ('en', 'ko', 'ja', 'es', 'ms', 'pt-BR', 'id', 'tr', 'vi', 'th')
 
 class DeployError(Exception):
     pass

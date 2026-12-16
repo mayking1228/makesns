@@ -1,5 +1,5 @@
 import {withLocales} from './locale-data';
-import {fancyText,type FontStyle} from './text';
+import {fancyText,type FontStyle,fancyTextFor} from './text';
 import type {Lang} from './site';
 const designs:Record<string,{style:FontStyle;frame:[string,string];marks:string[];divider:string}>={
  cafe:{style:'italic',frame:['',' ☕'],marks:['✧','', ''],divider:'── ⋆ ──'},
@@ -94,10 +94,40 @@ localDesigns.tr={
  beauty:{frame:['୨୧ ',''],marks:['💄','🫧','',''],divider:'· ♡ ·'},
  company:{frame:['',' ▪'],marks:['▪','▫','↳'],divider:'─ ▪ ─'}
 };
+localDesigns.vi={
+ cafe:{frame:['',' ☕'],marks:['☕','📍','↳'],divider:'─ một ly cà phê ─'},
+ daily:{frame:['⌜ ',' ⌟'],marks:['🌿','⋆'],divider:'· ghi chú nhỏ ·'},
+ y2k:{frame:['',' ✷'],marks:['🧷','🎧','↳'],divider:'✷ ─ ✷'},
+ lovely:{frame:['♡ ',' ♡'],marks:['🎟️','♪',''],divider:'(˶ᵔ ᵕ ᵔ˶)'},
+ travel:{frame:['',' 🧭'],marks:['🧭','🚆','↳'],divider:'· ─ ✈ ─ ·'},
+ photographer:{frame:['',' 📷'],marks:['📷','📍','↳'],divider:'─ ◇ ─'},
+ shop:{frame:['✿ ',''],marks:['🧶','📦','↳'],divider:'· làm bằng tay ·'},
+ 'local-business':{frame:['',' ☕'],marks:['☕','🕒','↳'],divider:'─ ☕ ─'},
+ business:{frame:['',' ✦'],marks:['✦','▫','↳'],divider:'— ◇ —'},
+ pets:{frame:['',' 🐾'],marks:['🐈','🐾','♡'],divider:'ʕ•ᴥ•ʔ ─ ♡'},
+ student:{frame:['',' ✎'],marks:['📚','🧋','⋆'],divider:'✎ · · ·'},
+ beauty:{frame:['୨୧ ',''],marks:['💄','🫧','',''],divider:'· ♡ ·'},
+ company:{frame:['',' ▪'],marks:['▪','▫','↳'],divider:'─ ▪ ─'}
+};
+localDesigns.th={
+ cafe:{frame:['',' ☕'],marks:['☕','📍','↳'],divider:'─ พักกาแฟ ─'},
+ daily:{frame:['⌜ ',' ⌟'],marks:['🌿','⋆'],divider:'· บันทึกเล็ก ๆ ·'},
+ y2k:{frame:['',' ✷'],marks:['🧷','🎧','↳'],divider:'✷ ─ ✷'},
+ lovely:{frame:['♡ ',' ♡'],marks:['🎟️','♪',''],divider:'(˶ᵔ ᵕ ᵔ˶)'},
+ travel:{frame:['',' 🧭'],marks:['🧭','🚆','↳'],divider:'· ─ ✈ ─ ·'},
+ photographer:{frame:['',' 📷'],marks:['📷','📍','↳'],divider:'─ ◇ ─'},
+ shop:{frame:['✿ ',''],marks:['🧶','📦','↳'],divider:'· ทำมือ ·'},
+ 'local-business':{frame:['',' ☕'],marks:['☕','🕒','↳'],divider:'─ ☕ ─'},
+ business:{frame:['',' ✦'],marks:['✦','▫','↳'],divider:'— ◇ —'},
+ pets:{frame:['',' 🐾'],marks:['🐈','🐾','♡'],divider:'ʕ•ᴥ•ʔ ─ ♡'},
+ student:{frame:['',' ✎'],marks:['📚','🧋','⋆'],divider:'✎ · · ·'},
+ beauty:{frame:['୨୧ ',''],marks:['💄','🫧','',''],divider:'· ♡ ·'},
+ company:{frame:['',' ▪'],marks:['▪','▫','↳'],divider:'─ ▪ ─'}
+};
 export function decorateProfile<T extends {id:string;after:string}>(sample:T,lang:Lang):T{
- const source=localDesigns[lang][sample.id],d=(lang==='es'||lang==='ms'||lang==='pt-BR'||lang==='id'||lang==='tr')&&source?{...source,marks:source.marks.map(mark=>mark==='↳'?'→':mark)}:source,base=designs[sample.id];if(!d)return sample;
+ const source=localDesigns[lang][sample.id],d=(lang==='es'||lang==='ms'||lang==='pt-BR'||lang==='id'||lang==='tr'||lang==='vi'||lang==='th')&&source?{...source,marks:source.marks.map(mark=>mark==='↳'?'→':mark)}:source,base=designs[sample.id];if(!d)return sample;
  const [rawName,...lines]=sample.after.split('\n');
- const styledName=['en','es','ms','pt-BR','id','tr'].includes(lang)?rawName.replace(/\p{L}+/u,word=>fancyText(word,base.style)):rawName;
+ const styledName=['en','es','ms','pt-BR','id','tr','vi','th'].includes(lang)?rawName.replace(/\p{L}+/u,word=>fancyTextFor(lang,word,base.style)):rawName;
  const decorated=lines.map((line,i)=>d.marks[i]&&!line.includes(d.marks[i])?d.marks[i]+' '+line:line);
  const withDivider=[...decorated,d.divider].join('\n');
  // Do not silently shorten the original bio or exceed the target's length budget.

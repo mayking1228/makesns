@@ -331,7 +331,7 @@ const templates:Record<Lang,ProfileTemplate[]>=withLocales({
     }
   ]
 });
-export function profileTemplates(lang:Lang):ProfileTemplate[]{const rows=lang==='es'||lang==='ms'||lang==='pt-BR'||lang==='id'||lang==='tr'?additionalTemplates[lang]:templates[lang];return rows.map(t=>decorateProfile({...t,id:t.id as ProfileThemeId},lang));}
+export function profileTemplates(lang:Lang):ProfileTemplate[]{const rows=lang==='es'||lang==='ms'||lang==='pt-BR'||lang==='id'||lang==='tr'||lang==='vi'||lang==='th'?additionalTemplates[lang]:templates[lang];return rows.map(t=>decorateProfile({...t,id:t.id as ProfileThemeId},lang));}
 export function templateFromHash(hash:string,lang:Lang){return profileTemplates(lang).find(t=>'#'+t.id===hash)??null;}
 
 export function profileMetadata(lang:Lang){const description=(withLocales({ko:'13가지 인스타 소개글 예시를 내 정보로 바꾸고 글꼴·특수문자·정렬을 적용하세요. 원형 프로필 사진도 만들 수 있어요.',en:'Edit 13 Instagram bio templates with fancy text, symbols and a profile photo.',ja:'13種類のインスタ自己紹介テンプレートを編集。文字・顔文字・配置を選び、丸いプロフィール写真も作れます。'}))[lang];return commonMetadata(lang,'/profile/',seoTitles[lang].profile,description);}

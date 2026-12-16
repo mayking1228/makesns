@@ -528,5 +528,217 @@
       "before": "Rota Tasarım\nMarkalar için tasarım ve iletişim İstanbul · uzaktan da birlikte Projeler ve iletişim bağlantıda",
       "after": "Rota Tasarım\nMarkalar için tasarım ve iletişim\nİstanbul · uzaktan da birlikte\nProjeler ve iletişim bağlantıda"
     }
+  ],
+  "vi": [
+    {
+      "id": "cafe",
+      "title": "Cà phê & ảnh",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.cafe",
+      "before": "Linh · ghi chú cà phê\nNhững quán nhỏ và vài tấm ảnh chậm Sài Gòn, phần lớn thời gian Địa chỉ quán ở mỗi bài đăng",
+      "after": "Linh · ghi chú cà phê\nNhững quán nhỏ và vài tấm ảnh chậm\nSài Gòn, phần lớn thời gian\nĐịa chỉ quán ở mỗi bài đăng"
+    },
+    {
+      "id": "daily",
+      "title": "Thường ngày giản dị",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.daily",
+      "before": "Mai Anh\nSách, cây xanh và những buổi đi bộ dài Lưu lại những khoảnh khắc nhỏ",
+      "after": "Mai Anh\nSách, cây xanh và những buổi đi bộ dài\nLưu lại những khoảnh khắc nhỏ"
+    },
+    {
+      "id": "y2k",
+      "title": "Phong cách & đồ si",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.y2k",
+      "before": "Khánh · tủ đồ của mình\nSăn đồ si, phối đồ mới mỗi tuần Giày, nhạc và phố xá Chi tiết outfit trong bài đăng",
+      "after": "Khánh · tủ đồ của mình\nSăn đồ si, phối đồ mới mỗi tuần\nGiày, nhạc và phố xá\nChi tiết outfit trong bài đăng"
+    },
+    {
+      "id": "lovely",
+      "title": "Nhật ký fan",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.lovely",
+      "before": "Ngọc · giữa những buổi concert\nẢnh concert và những bài hát mình thích Cùng thích một bài thì làm quen nhé ♡ Tài khoản fan, không chính thức",
+      "after": "Ngọc · giữa những buổi concert\nẢnh concert và những bài hát mình thích\nCùng thích một bài thì làm quen nhé ♡\nTài khoản fan, không chính thức"
+    },
+    {
+      "id": "travel",
+      "title": "Lịch trình cuối tuần",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.travel",
+      "before": "Minh · ghi chú dọc đường\nTàu hỏa, đường biển và những trạm dừng nhỏ Cuối tuần xuất phát từ Đà Nẵng Lịch trình và ghi chú ở link",
+      "after": "Minh · ghi chú dọc đường\nTàu hỏa, đường biển và những trạm dừng nhỏ\nCuối tuần xuất phát từ Đà Nẵng\nLịch trình và ghi chú ở link"
+    },
+    {
+      "id": "photographer",
+      "title": "Nhiếp ảnh gia",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.photographer",
+      "before": "Huy · chân dung\nChân dung dưới ánh sáng tự nhiên Hà Nội và khu vực lân cận Portfolio và lịch chụp ở link",
+      "after": "Huy · chân dung\nChân dung dưới ánh sáng tự nhiên\nHà Nội và khu vực lân cận\nPortfolio và lịch chụp ở link"
+    },
+    {
+      "id": "shop",
+      "title": "Đồ handmade",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.shop",
+      "before": "Tiệm Len Nhà Mây\nĐồ len móc tay cho mỗi ngày Gửi hàng cẩn thận từ Đà Lạt Sản phẩm và đặt hàng ở link",
+      "after": "Tiệm Len Nhà Mây\nĐồ len móc tay cho mỗi ngày\nGửi hàng cẩn thận từ Đà Lạt\nSản phẩm và đặt hàng ở link"
+    },
+    {
+      "id": "local-business",
+      "title": "Quán cà phê khu phố",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.local.business",
+      "before": "Cà Phê Góc Phố\nCà phê pha mới, bánh nhà làm T3–CN 7:00–21:00 · nghỉ thứ Hai Menu và địa chỉ ở link",
+      "after": "Cà Phê Góc Phố\nCà phê pha mới, bánh nhà làm\nT3–CN 7:00–21:00 · nghỉ thứ Hai\nMenu và địa chỉ ở link"
+    },
+    {
+      "id": "business",
+      "title": "Nhà thiết kế tự do",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.business",
+      "before": "Thảo · thiết kế thương hiệu\nNhận diện thương hiệu cho doanh nghiệp nhỏ Logo, bao bì và ấn phẩm Portfolio và liên hệ ở link",
+      "after": "Thảo · thiết kế thương hiệu\nNhận diện thương hiệu cho doanh nghiệp nhỏ\nLogo, bao bì và ấn phẩm\nPortfolio và liên hệ ở link"
+    },
+    {
+      "id": "pets",
+      "title": "Thú cưng",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.pets",
+      "before": "Mít và sen\nNgủ, chơi và đi tìm đồ ăn vặt Tài khoản do người giữ bánh thưởng quản lý",
+      "after": "Mít và sen\nNgủ, chơi và đi tìm đồ ăn vặt\nTài khoản do người giữ bánh thưởng quản lý"
+    },
+    {
+      "id": "student",
+      "title": "Sinh viên",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.student",
+      "before": "Vy · giữa giờ học\nThiết kế, deadline và những ly trà sữa Huế · vừa học vừa ghi chép",
+      "after": "Vy · giữa giờ học\nThiết kế, deadline và những ly trà sữa\nHuế · vừa học vừa ghi chép"
+    },
+    {
+      "id": "beauty",
+      "title": "Làm đẹp",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.beauty",
+      "before": "An · ghi chú skincare\nSản phẩm mình tự dùng thử trên da Trang điểm đơn giản cho mỗi ngày Review thật lòng · hợp tác qua link",
+      "after": "An · ghi chú skincare\nSản phẩm mình tự dùng thử trên da\nTrang điểm đơn giản cho mỗi ngày\nReview thật lòng · hợp tác qua link"
+    },
+    {
+      "id": "company",
+      "title": "Tài khoản công ty",
+      "subtitle": "Mẫu để bạn thay bằng thông tin của mình",
+      "handle": "sample.company",
+      "before": "Lộ Trình Studio\nThiết kế và truyền thông cho thương hiệu TP.HCM · làm việc từ xa Dự án và liên hệ ở link",
+      "after": "Lộ Trình Studio\nThiết kế và truyền thông cho thương hiệu\nTP.HCM · làm việc từ xa\nDự án và liên hệ ở link"
+    }
+  ],
+  "th": [
+    {
+      "id": "cafe",
+      "title": "กาแฟและภาพถ่าย",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.cafe",
+      "before": "Ploy · บันทึกกาแฟ\nคาเฟ่เล็ก ๆ กับรูปถ่ายช้า ๆ กรุงเทพฯ เป็นส่วนใหญ่ พิกัดร้านอยู่ใต้ทุกโพสต์",
+      "after": "Ploy · บันทึกกาแฟ\nคาเฟ่เล็ก ๆ กับรูปถ่ายช้า ๆ\nกรุงเทพฯ เป็นส่วนใหญ่\nพิกัดร้านอยู่ใต้ทุกโพสต์"
+    },
+    {
+      "id": "daily",
+      "title": "ชีวิตประจำวันเรียบง่าย",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.daily",
+      "before": "Mint\nหนังสือ ต้นไม้ และการเดินเล่นไกล ๆ เก็บช่วงเวลาเล็ก ๆ ที่อยากจำ",
+      "after": "Mint\nหนังสือ ต้นไม้ และการเดินเล่นไกล ๆ\nเก็บช่วงเวลาเล็ก ๆ ที่อยากจำ"
+    },
+    {
+      "id": "y2k",
+      "title": "สไตล์และเสื้อผ้ามือสอง",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.y2k",
+      "before": "Beam · ตู้เสื้อผ้าของฉัน\nเสื้อผ้ามือสองกับลุคใหม่ทุกสัปดาห์ สนีกเกอร์ ดนตรี และถนน รายละเอียดลุคอยู่ในโพสต์",
+      "after": "Beam · ตู้เสื้อผ้าของฉัน\nเสื้อผ้ามือสองกับลุคใหม่ทุกสัปดาห์\nสนีกเกอร์ ดนตรี และถนน\nรายละเอียดลุคอยู่ในโพสต์"
+    },
+    {
+      "id": "lovely",
+      "title": "ไดอารี่แฟนคลับ",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.lovely",
+      "before": "Fah · ระหว่างคอนเสิร์ต\nรูปคอนเสิร์ตและเพลงที่ชอบ ชอบเพลงเดียวกันมาทักกันนะ ♡ บัญชีแฟนคลับ ไม่ใช่บัญชีทางการ",
+      "after": "Fah · ระหว่างคอนเสิร์ต\nรูปคอนเสิร์ตและเพลงที่ชอบ\nชอบเพลงเดียวกันมาทักกันนะ ♡\nบัญชีแฟนคลับ ไม่ใช่บัญชีทางการ"
+    },
+    {
+      "id": "travel",
+      "title": "ทริปสุดสัปดาห์",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.travel",
+      "before": "Nont · บันทึกระหว่างทาง\nรถไฟ ทะเล และจุดแวะเล็ก ๆ ออกเดินทางจากเชียงใหม่ทุกสุดสัปดาห์ เส้นทางและบันทึกอยู่ที่ลิงก์",
+      "after": "Nont · บันทึกระหว่างทาง\nรถไฟ ทะเล และจุดแวะเล็ก ๆ\nออกเดินทางจากเชียงใหม่ทุกสุดสัปดาห์\nเส้นทางและบันทึกอยู่ที่ลิงก์"
+    },
+    {
+      "id": "photographer",
+      "title": "ช่างภาพ",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.photographer",
+      "before": "Pete · ภาพบุคคล\nภาพบุคคลแสงธรรมชาติ กรุงเทพฯ และปริมณฑล พอร์ตและคิวถ่ายอยู่ที่ลิงก์",
+      "after": "Pete · ภาพบุคคล\nภาพบุคคลแสงธรรมชาติ\nกรุงเทพฯ และปริมณฑล\nพอร์ตและคิวถ่ายอยู่ที่ลิงก์"
+    },
+    {
+      "id": "shop",
+      "title": "งานแฮนด์เมด",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.shop",
+      "before": "ร้านไหมพรมบ้านเมฆ\nงานถักมือสำหรับทุกวัน ส่งอย่างตั้งใจจากเชียงราย สินค้าและวิธีสั่งอยู่ที่ลิงก์",
+      "after": "ร้านไหมพรมบ้านเมฆ\nงานถักมือสำหรับทุกวัน\nส่งอย่างตั้งใจจากเชียงราย\nสินค้าและวิธีสั่งอยู่ที่ลิงก์"
+    },
+    {
+      "id": "local-business",
+      "title": "คาเฟ่ในซอย",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.local.business",
+      "before": "กาแฟปากซอย\nกาแฟคั่วสด ขนมทำเอง อ.–อา. 08.00–18.00 น. · หยุดวันจันทร์ เมนูและแผนที่อยู่ที่ลิงก์",
+      "after": "กาแฟปากซอย\nกาแฟคั่วสด ขนมทำเอง\nอ.–อา. 08.00–18.00 น. · หยุดวันจันทร์\nเมนูและแผนที่อยู่ที่ลิงก์"
+    },
+    {
+      "id": "business",
+      "title": "นักออกแบบอิสระ",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.business",
+      "before": "Nam · ออกแบบแบรนด์\nอัตลักษณ์แบรนด์สำหรับธุรกิจเล็ก โลโก้ แพ็กเกจ และงานพิมพ์ พอร์ตและช่องทางติดต่ออยู่ที่ลิงก์",
+      "after": "Nam · ออกแบบแบรนด์\nอัตลักษณ์แบรนด์สำหรับธุรกิจเล็ก\nโลโก้ แพ็กเกจ และงานพิมพ์\nพอร์ตและช่องทางติดต่ออยู่ที่ลิงก์"
+    },
+    {
+      "id": "pets",
+      "title": "สัตว์เลี้ยง",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.pets",
+      "before": "ส้มโอกับทาสแมว\nนอน เล่น และตามหาขนม บัญชีนี้ดูแลโดยคนถือขนมแมว",
+      "after": "ส้มโอกับทาสแมว\nนอน เล่น และตามหาขนม\nบัญชีนี้ดูแลโดยคนถือขนมแมว"
+    },
+    {
+      "id": "student",
+      "title": "นักศึกษา",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.student",
+      "before": "Praew · ระหว่างคาบ\nงานออกแบบ เดดไลน์ และชานมไข่มุก ขอนแก่น · เรียนไปจดไป",
+      "after": "Praew · ระหว่างคาบ\nงานออกแบบ เดดไลน์ และชานมไข่มุก\nขอนแก่น · เรียนไปจดไป"
+    },
+    {
+      "id": "beauty",
+      "title": "บิวตี้",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.beauty",
+      "before": "Jane · บันทึกสกินแคร์\nผลิตภัณฑ์ที่ลองใช้กับผิวตัวเอง แต่งหน้าง่าย ๆ สำหรับทุกวัน รีวิวจริงใจ · ติดต่องานที่ลิงก์",
+      "after": "Jane · บันทึกสกินแคร์\nผลิตภัณฑ์ที่ลองใช้กับผิวตัวเอง\nแต่งหน้าง่าย ๆ สำหรับทุกวัน\nรีวิวจริงใจ · ติดต่องานที่ลิงก์"
+    },
+    {
+      "id": "company",
+      "title": "บัญชีบริษัท",
+      "subtitle": "ตัวอย่างที่แก้เป็นข้อมูลของคุณได้",
+      "handle": "sample.company",
+      "before": "Route Studio\nงานออกแบบและสื่อสารสำหรับแบรนด์ กรุงเทพฯ · ทำงานทางไกลได้ ผลงานและช่องทางติดต่ออยู่ที่ลิงก์",
+      "after": "Route Studio\nงานออกแบบและสื่อสารสำหรับแบรนด์\nกรุงเทพฯ · ทำงานทางไกลได้\nผลงานและช่องทางติดต่ออยู่ที่ลิงก์"
+    }
   ]
 }

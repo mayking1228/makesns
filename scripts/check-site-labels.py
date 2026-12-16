@@ -10,7 +10,7 @@ class Visible(HTMLParser):
  def handle_data(self,d):
   if not self.hidden:self.parts.append(d)
 site=Path(sys.argv[1]);count=0
-for lang in ['ko','en','ja','es','ms','pt-BR','id','tr']:
+for lang in ['ko','en','ja','es','ms','pt-BR','id','tr','vi','th']:
  for suffix in ['', 'symbols/', 'profile/']:
   p=site/lang/suffix/'index.html';parser=Visible();parser.feed(p.read_text());text=' '.join(parser.parts)
   for bad in ['yüz yuz','çerçeve cerceve']:assert bad not in text,(lang,suffix,bad)

@@ -13,8 +13,28 @@ DATA['ms']={'label':'BAHASA MELAYU','title':['Profil cantik,','ikut gaya anda.']
 DATA['pt-BR']={'label':'PORTUGUÊS (BRASIL)','title':['Seu perfil.','Do seu jeito.'],'sub':['Bio, letras diferentes e símbolos.','Fotos, códigos QR e links curtos.'],'pill':'Grátis. Sem cadastro.','name':'Lana · pequenos registros','bio':['★ café, fotos e passeios pela cidade','São Paulo, quase sempre','Um pouco do que quero guardar'],'paper':'#EDF8F6','accent':'#A9DECF','muted':'#D8EDE8','sample':'Deixe com a sua cara'}
 DATA['id']={'label':'BAHASA INDONESIA','title':['Bikin profil.','Pakai gayamu.'],'sub':['Bio, font keren, dan simbol.','Foto, kode QR, dan tautan pendek.'],'pill':'Gratis. Tanpa daftar.','name':'Lana · cerita sehari-hari','bio':['★ ngopi, foto, dan jalan sebentar','Bandung dan sekitarnya','Catatan kecil yang ingin disimpan'],'paper':'#FFF6F1','accent':'#F0BDA6','muted':'#F7E2D7','sample':'Sesuaikan dengan gayamu'}
 DATA['tr']={'label':'TÜRKÇE','title':['Profilin.','Senin tarzın.'],'sub':['Biyografi, şekilli yazı ve semboller.','Fotoğraf, QR kod ve kısa bağlantılar.'],'pill':'Ücretsiz. Üyelik gerekmez.','name':'Lana · günlük notlar','bio':['★ kahve, fotoğraf ve sokak araları','İstanbul ve biraz da yol hikâyeleri','Sevdiğim küçük şeyleri biriktiriyorum'],'paper':'#F7F2FB','accent':'#D9BFEA','muted':'#ECE0F3','sample':'Kendi tarzını kat'}
+DATA['vi']={'label':'TIẾNG VIỆT','title':['Hồ sơ của bạn.','Theo cách của bạn.'],'sub':['Tiểu sử, chữ kiểu giữ dấu và kí tự đặc biệt.','Ảnh, mã QR và link rút gọn.'],'pill':'Miễn phí. Không cần đăng ký.','name':'Linh · ghi chú cà phê','bio':['★ quán nhỏ, ảnh chậm và phố xá','Sài Gòn, phần lớn thời gian','Lưu lại những điều mình thích'],'paper':'#FFF7EC','accent':'#F4C98A','muted':'#F8E6CC','sample':'Thêm chút cá tính'}
+DATA['th']={'label':'ไทย','title':['โปรไฟล์ของคุณ','ในแบบของคุณ'],'sub':['ไบโอ ฟอนต์ไอจี และอักษรพิเศษ','รูปภาพ QR Code และลิงก์ย่อ'],'pill':'ใช้ฟรี ไม่ต้องสมัคร','name':'Ploy · บันทึกกาแฟ','bio':['★ คาเฟ่เล็ก ๆ กับรูปถ่ายช้า ๆ','กรุงเทพฯ เป็นส่วนใหญ่','เก็บเรื่องเล็ก ๆ ที่ชอบไว้ที่นี่'],'paper':'#F1F6FD','accent':'#B9D3F2','muted':'#DEE9F8','sample':'แต่งให้เป็นตัวคุณ'}
+# Vietnamese and Thai mix scripts in one line: draw each run with the first font that has its glyphs.
+import os
+from fontTools.ttLib import TTFont,TTCollection
+NOTO='/usr/share/fonts/truetype/noto/'
+FALLBACK={'vi':[(NOTO+'NotoSans-Bold.ttf',NOTO+'NotoSans-Regular.ttf',0),(FONT,REG,0)],'th':[(NOTO+'NotoSansThai-Bold.ttf',NOTO+'NotoSansThai-Regular.ttf',0),(NOTO+'NotoSans-Bold.ttf',NOTO+'NotoSans-Regular.ttf',0),(FONT,REG,0)]}
+_cmaps={}
+def _cmap(path):
+ if path not in _cmaps:_cmaps[path]=set((TTCollection(path).fonts[0] if path.endswith('.ttc') else TTFont(path)).getBestCmap())
+ return _cmaps[path]
+def _runs(lang,t,bold):
+ out=[]
+ for ch in t:
+  pick=next((i for i,(b,r,_) in enumerate(FALLBACK[lang]) if ch.isspace() or ord(ch) in _cmap(b if bold else r) or 0x300<=ord(ch)<0x370),len(FALLBACK[lang])-1)
+  if out and (out[-1][0]==pick or ch.isspace()):out[-1][1]+=ch
+  else:out.append([pick,ch])
+ return out
+ONLY=set(filter(None,os.environ.get('ONLY','').split(',')))
 DATA['global']['label']='EN / 한국어 / 日本語 / ES / BM / PT-BR / ID / TR'
 for lang,c in DATA.items():
+ if ONLY and lang not in ONLY:continue
  scale=2;im=Image.new('RGB',(1200*scale,630*scale),c['paper']);d=ImageDraw.Draw(im);index=1 if lang=='ko' else 0
  def font(size,bold=False):return ImageFont.truetype(('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf') if lang=='tr' else (FONT if bold else REG),size*scale,index=0 if lang=='tr' else index)
  def box(bounds,fill,r=0,outline=None):
@@ -22,6 +42,17 @@ for lang,c in DATA.items():
   if r:d.rounded_rectangle(b,radius=r*scale,fill=fill,outline=outline,width=scale)
   else:d.rectangle(b,fill=fill)
  def text(x,y,t,size,fill='#19312E',bold=False):d.text((x*scale,y*scale),t,font=font(size,bold),fill=fill,anchor='lt')
+ if lang in FALLBACK:
+  def ffont(i,size,bold):b,r,idx=FALLBACK[lang][i];return ImageFont.truetype(b if bold else r,size*scale,index=idx)
+  def text(x,y,t,size,fill='#19312E',bold=False):
+   cx=x*scale
+   for i,run in _runs(lang,t,bold):f=ffont(i,size,bold);d.text((cx,y*scale),run,font=f,fill=fill,anchor='ls' if False else 'lt');cx+=d.textlength(run,font=f)
+  class _M:
+   def __init__(self,size,bold):self.size,self.bold=size,bold
+  def font(size,bold=False):return _M(size,bold)
+  _tl=d.textlength
+  def _length(t,font=None):return sum(_tl(run,font=ffont(i,font.size,font.bold)) for i,run in _runs(lang,t,font.bold)) if isinstance(font,_M) else _tl(t,font=font)
+  d.textlength=_length
  box((0,0,1200,12),c['accent']);box((64,58,112,106),'#19312E',13);text(75,64,'m',34,c['accent'],True);text(126,68,'makesns.',32,bold=True)
  # Language label is drawn at its measured width, never clipped.
  label_font=font(14);w=d.textlength(c['label'],font=label_font)/scale
