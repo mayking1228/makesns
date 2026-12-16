@@ -11,7 +11,7 @@ import {navigationCopy,navigationItems,navigationGroups,activeNavigationGroup,fi
 import {LanguageFlag} from './LanguageFlag';
 import {NavigationIcon} from './NavigationIcon';
 import {NavigationLink} from './NavigationLink';
-export type HeaderTool='caption'|'fonts'|'symbols'|'resizer'|'privacy'|'profile'|'examples'|'reels-cover'|'qr-code'|'short-links'|'nickname'|'invisible-character'|'feed-split'|'feed-preview';
+export type HeaderTool='caption'|'fonts'|'symbols'|'resizer'|'privacy'|'profile'|'examples'|'reels-cover'|'qr-code'|'short-links'|'nickname'|'invisible-character'|'feed-split'|'feed-preview'|'hashtags';
 export function NavigationHeader({lang,tool,example,entry=false}:{lang:Lang;tool?:HeaderTool;example?:string;entry?:boolean}){
  const c=navigationCopy[lang],items=navigationItems(lang),pathname=usePathname();
  const [open,setOpen]=useState<NavGroup|null>(null),[modal,setModal]=useState<'tools'|'languages'|null>(null),[query,setQuery]=useState(''),[languageQuery,setLanguageQuery]=useState(''),[hash,setHash]=useState('');
