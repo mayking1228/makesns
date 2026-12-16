@@ -3,14 +3,14 @@ import {navigationItems} from './navigation';
 import {exampleGuides} from './examples';
 import {exampleSlugs} from './example-routes';
 
-export const linkPages=['caption','fonts','symbols','resizer','round-photo','reels-cover','qr-code','short-links','profile','examples','profile-bio','caption-spacing','symbol-guide','nickname','invisible-character','feed-split','feed-preview','hashtags'] as const;
+export const linkPages=['caption','fonts','symbols','resizer','round-photo','reels-cover','qr-code','short-links','profile','examples','profile-bio','caption-spacing','symbol-guide','nickname','invisible-character','feed-split','feed-preview','hashtags','watermark','image-compress'] as const;
 export type LinkPage=typeof linkPages[number];
 // Ordered by the visitor's next task, not a site-wide popularity list.
 export const linkJourney:Record<LinkPage,readonly LinkPage[]>={
  caption:['caption-spacing','hashtags','invisible-character','symbols','fonts','profile'],
  fonts:['nickname','profile','symbols','profile-bio','caption','symbol-guide'],
  symbols:['symbol-guide','nickname','profile','fonts','caption','profile-bio'],
- resizer:['feed-split','feed-preview','reels-cover','round-photo','caption','profile'],
+ resizer:['feed-split','image-compress','feed-preview','watermark','reels-cover','round-photo'],
  'round-photo':['profile','resizer','profile-bio','fonts','symbols','reels-cover'],
  'reels-cover':['resizer','feed-preview','caption','caption-spacing','fonts','profile'],
  'qr-code':['short-links','profile','resizer','caption','reels-cover','profile-bio'],
@@ -25,6 +25,8 @@ export const linkJourney:Record<LinkPage,readonly LinkPage[]>={
  'feed-split':['feed-preview','resizer','caption','reels-cover','profile','caption-spacing'],
  'feed-preview':['feed-split','hashtags','profile','caption','resizer','reels-cover'],
  hashtags:['caption','feed-preview','fonts','symbols','profile','caption-spacing'],
+ watermark:['image-compress','resizer','feed-split','reels-cover','profile','caption'],
+ 'image-compress':['resizer','watermark','feed-split','reels-cover','qr-code','caption'],
 };
 export const journeyCopy:Record<Lang,{next:string;related:string;context:string}>={
  ko:{next:'다음 작업으로 이어가세요',related:'함께 쓰면 좋은 도구와 사용 예시',context:'사용법과 예시를 확인하고 바로 편집해보세요.'},
