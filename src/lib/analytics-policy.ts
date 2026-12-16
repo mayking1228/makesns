@@ -5,7 +5,7 @@ export type AnalyticsChoice='accepted'|'declined';
 export const analyticsPreferenceKey='makesns.analytics.v1';
 export function analyticsChoice(value:unknown):AnalyticsChoice|null{return value==='accepted'||value==='declined'?value:null;}
 export function validMeasurementId(value:unknown):value is string{return typeof value==='string'&&/^G-[A-Z0-9]{6,20}$/.test(value);}
-const toolNames=['caption','fonts','symbols','resizer','profile','reels-cover','qr-code','short-links','nickname','invisible-character'] as const;
+const toolNames=['caption','fonts','symbols','resizer','profile','reels-cover','qr-code','short-links','nickname','invisible-character','feed-split','feed-preview'] as const;
 export function analyticsContext(path:string){const clean=path.split(/[?#]/)[0],parts=clean.split('/').filter(Boolean);if(parts.length===0)return {language:'entry',tool:'home',path:'/'};if(!(languageCodes as readonly string[]).includes(parts[0]))return null;if(parts[1]==='examples'){if(parts.length===2||parts.length===3&&isExampleSlug(parts[2]))return {language:parts[0],tool:'examples',path:'/'+parts.join('/')+'/'};return null;}if(parts.length>2)return null;const tool=parts[1]||'home';if(![...toolNames,'home','privacy'].includes(tool as typeof toolNames[number]))return null;return {language:parts[0],tool,path:'/'+parts.join('/')+'/'};}
 export function usageEvent(name:string,path:string,details:Record<string,unknown>={}){
  const context=analyticsContext(path);if(!context)return null;const params:Record<string,string|number>={tool_name:context.tool,ui_language:context.language};
@@ -15,6 +15,8 @@ export function usageEvent(name:string,path:string,details:Record<string,unknown
  else if(name==='link_create'){if(context.tool!=='short-links')return null;}
  else if(name==='profile_complete'){if(context.tool!=='profile'||!['name','bio','all'].includes(String(details.part)))return null;params.copy_part=String(details.part);}
  else if(name==='cover_download'){if(context.tool!=='reels-cover'||!['png','jpg'].includes(String(details.format))||!['reels','grid'].includes(String(details.preset)))return null;params.format=String(details.format);params.preset=String(details.preset);}
+ else if(name==='split_download'){if(context.tool!=='feed-split'||!['jpg','png'].includes(String(details.format))||!['grid','square'].includes(String(details.shape))||!Number.isInteger(details.count)||Number(details.count)<1||Number(details.count)>15)return null;params.format=String(details.format);params.shape=String(details.shape);params.file_count=Number(details.count);}
+ else if(name==='preview_download'){if(context.tool!=='feed-preview'||!['tall','square'].includes(String(details.ratio))||!Number.isInteger(details.count)||Number(details.count)<1||Number(details.count)>30)return null;params.ratio=String(details.ratio);params.file_count=Number(details.count);}
  else if(name==='image_download'||name==='zip_download'){
   if(context.tool!=='resizer'||!['jpg','png','webp'].includes(String(details.format))||!['square','portrait','story','landscape'].includes(String(details.preset)))return null;
   const count=name==='image_download'?1:details.count;if(typeof count!=='number'||!Number.isInteger(count)||count<1||count>5)return null;
