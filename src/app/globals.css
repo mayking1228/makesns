@@ -131,3 +131,6 @@ html[lang=ja] .hero h1>span{white-space:nowrap}
 .search-steps,.search-tips{margin:0;padding-left:22px;max-width:860px}.search-steps{list-style:decimal}.search-tips{list-style:disc}.search-steps li::marker{font-weight:700;color:var(--green)}.search-steps li,.search-tips li{font-size:13px;line-height:1.85;color:#40554c;margin-bottom:6px}
 .search-faq details{border-top:1px solid var(--line);padding:14px 0}.search-faq details:last-child{border-bottom:1px solid var(--line)}.search-faq summary{font-size:13px;font-weight:600;cursor:pointer}.search-faq p{font-size:12px;color:var(--muted);line-height:1.9;margin:12px 0 0;max-width:850px}
 @media(max-width:600px){.search-block{padding-top:34px;margin-top:30px}.search-block h2{font-size:21px}.chip-grid{grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}.chip-grid.labeled{grid-template-columns:1fr}.chip-grid.combos{grid-template-columns:1fr 1fr}.combos .chip-value{font-size:14px}.chip-value{font-size:20px}}
+
+/* Thai: system Thai faces with room for stacked vowels and tone marks. Vietnamese uses the default Latin stack. */
+html[lang=th] body{font-family:Arial,"Noto Sans Thai","Leelawadee UI","Thonburi",Tahoma,sans-serif}html[lang=th] p,html[lang=th] li{line-height:1.9}html[lang=th] .tool-page-heading h1{line-height:1.4}

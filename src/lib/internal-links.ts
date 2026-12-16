@@ -29,6 +29,8 @@ export const journeyCopy:Record<Lang,{next:string;related:string;context:string}
  ms:{next:'Pilih langkah seterusnya',related:'Alat dan contoh berkaitan',context:'Lihat panduan dan contoh, kemudian cuba sendiri.'},
  'pt-BR':{next:'Escolha o próximo passo',related:'Ferramentas e exemplos relacionados',context:'Veja os exemplos e comece a editar.'},
  id:{next:'Pilih langkah berikutnya',related:'Alat dan contoh terkait',context:'Lihat panduan dan contoh, lalu coba sendiri.'},
+ vi:{next:'Chọn bước tiếp theo',related:'Công cụ và ví dụ liên quan',context:'Xem hướng dẫn và ví dụ, rồi tự thử ngay.'},
+ th:{next:'เลือกขั้นตอนถัดไป',related:'เครื่องมือและตัวอย่างที่เกี่ยวข้อง',context:'ดูวิธีใช้และตัวอย่าง แล้วลองเองได้เลย'},
  tr:{next:'Sonraki adımını seç',related:'İlgili araçlar ve kullanım örnekleri',context:'Örnekleri incele ve düzenlemeye başla.'},
 };
 export function internalDestination(lang:Lang,id:LinkPage){

@@ -13,7 +13,7 @@ export const additionalSymbols=[...new Set([...extraRows.map(r=>r[0]),...expansi
 const groupTags:Record<string,string>={stars:'star sparkle 별 반짝 星 キラキラ',hearts:'heart love 하트 사랑 ハート 愛',arrows:'arrow direction 화살표 방향 矢印',frames:'frame bracket 괄호 프레임 枠 括弧',faces:'face happy kaomoji 얼굴 표정 웃음 笑顔 顔文字',facesMood:'face mood kaomoji 얼굴 감정 顔文字 気持ち',facesAction:'face kaomoji action animal 얼굴 동물 동작 顔文字 動物',flowers:'flower floral 꽃 花',nature:'nature weather 자연 날씨 自然 天気 doğa doga',music:'music 음악 音楽 müzik muzik',checks:'check 체크 チェック',shapes:'shape 도형 図形',lines:'line divider 구분선 선 区切り線 罫線',numbers:'number 숫자 数字',currency:'currency unit 통화 단위 通貨 単位 para'};
 export type SymbolMood='all'|'minimal'|'cute'|'lovely'|'sparkle'|'vintage';
 export type SymbolRecord={id:string;value:string;kind:SymbolKind;name:string;tags:string;categories:string[];themes:SymbolMood[];isNew:boolean;folded:string};
-const localeOrder:Lang[]=['en','ko','ja','es','ms','pt-BR','id','tr'];
+const localeOrder:Lang[]=['en','ko','ja','es','ms','pt-BR','id','tr','vi','th'];
 const normalize=(s:string)=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase().replace(/ı/g,'i').trim();
 const caches=new Map<Lang,SymbolRecord[]>();
 export function symbolCategoryLabel(key:string,lang:Lang){const i=Object.keys(symbolGroups).indexOf(key);if(i>=0)return symbolLabels[lang][i];return (expansion.categories as Record<string,string[]>)[key]?.[localeOrder.indexOf(lang)]??key;}

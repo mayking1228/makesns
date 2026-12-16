@@ -2,7 +2,7 @@ from pathlib import Path
 import json,re,hashlib,shutil
 import argparse
 parser=argparse.ArgumentParser(description='Build curated Unicode/CLDR symbol data from local source files.');parser.add_argument('--source-dir',type=Path,required=True);args=parser.parse_args()
-r=Path(__file__).resolve().parents[1];src=args.source_dir.resolve();langs=['en','ko','ja','es','ms','pt-BR','id','tr'];ann={l:json.loads((src/('annotations-'+('pt' if l=='pt-BR' else l)+'.json')).read_text())['annotations']['annotations'] for l in langs}
+r=Path(__file__).resolve().parents[1];src=args.source_dir.resolve();langs=['en','ko','ja','es','ms','pt-BR','id','tr','vi','th'];ann={l:json.loads((src/('annotations-'+('pt' if l=='pt-BR' else l)+'.json')).read_text())['annotations']['annotations'] for l in langs}
 # Stable category keys; native labels are independent of the searchable text.
 cats={
 'emoji-smileys':['Faces & feelings','표정·감정','表情・気持ち','Caras y emociones','Wajah dan perasaan','Rostos e emoções','Wajah & perasaan','Yüzler ve duygular'],
