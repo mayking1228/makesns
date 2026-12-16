@@ -4,12 +4,12 @@ import type {Metadata} from 'next';
 import type {Lang} from './site';
 const base='https://makesns.com';
 export const seoTitles=withLocales({
- ko:{home:'인스타 꾸미기·릴스 커버 무료 도구',caption:'인스타 줄바꿈·공백 복사',fonts:'인스타 영어 글씨체·꾸미기 글꼴',symbols:'특수문자·이모티콘·이모지 복사',resizer:'이미지 크기 조절·원형 프로필 사진',profile:'인스타 프로필 꾸미기·소개글 템플릿',reels:'릴스 커버 만들기·영상 썸네일 제작'},
+ ko:{home:'인스타 꾸미기·릴스 커버 무료 도구',caption:'인스타 줄바꿈·투명 공백 복붙',fonts:'인스타 영어 글씨체·꾸미기 글꼴',symbols:'특수문자·이모티콘·이모지 복사',resizer:'이미지 크기 조절·원형 프로필 사진',profile:'인스타 프로필 꾸미기·소개글 템플릿',reels:'릴스 썸네일·커버 만들기, 잘림 없이 무료'},
  en:{home:'Free Instagram Tools & Reel Cover Maker',caption:'Instagram Caption Spacer & Line Breaks',fonts:'Fancy Text Generator for Instagram',symbols:'Symbols, Kaomoji & Emoji to Copy',resizer:'Image Resizer & Profile Photo Cropper',profile:'Instagram Bio Templates & Profile Editor',reels:'Reel Cover Maker from Video or Photos'},
  ja:{home:'インスタの文字・画像・リールカバー作成ツール',caption:'インスタ改行・空白行ツール',fonts:'インスタおしゃれ文字・英字フォント変換',symbols:'特殊文字・顔文字・絵文字コピペ',resizer:'画像リサイズ・丸いプロフィール写真作成',profile:'インスタ自己紹介テンプレート・プロフィール作成',reels:'リールの表紙・カバー画像作成'}
 });
 export const seoDescriptions=withLocales({
- ko:{home:'인스타 소개글, 줄바꿈, 글씨체, 특수문자, 사진 크기 조절과 릴스 커버 제작을 무료로. 가입 없이 브라우저에서 사용하세요.',caption:'인스타 캡션의 줄바꿈과 공백을 정리하고 글자 수·해시태그를 확인하세요. 가입 없이 복사해 사용할 수 있어요.',fonts:'영문과 숫자를 꾸미기 글꼴로 변환하고 복사하세요. 인스타 이름·소개글에 적용할 수 있으며 한글은 그대로 유지됩니다.',symbols:'하트·리본·얼굴문자·이모지를 검색하고 복사하세요. 인스타 소개글에 넣거나 선택한 문장을 프레임으로 꾸밀 수 있어요.',resizer:'사진 크기·비율 조절과 원형 프로필 사진 만들기. 업로드 없이 JPG·PNG·WebP로 자르고 저장하세요.'},
+ ko:{home:'인스타 소개글, 줄바꿈, 글씨체, 특수문자, 사진 크기 조절과 릴스 커버 제작을 무료로. 가입 없이 브라우저에서 사용하세요.',caption:'인스타 캡션·소개글의 줄바꿈과 빈 줄을 그대로 유지하고, 투명 공백 문자도 바로 복사하세요. 가입 없이 무료.',fonts:'영문과 숫자를 꾸미기 글꼴로 변환하고 복사하세요. 인스타 이름·소개글에 적용할 수 있으며 한글은 그대로 유지됩니다.',symbols:'하트·리본·얼굴문자·이모지를 검색하고 복사하세요. 인스타 소개글에 넣거나 선택한 문장을 프레임으로 꾸밀 수 있어요.',resizer:'사진 크기·비율 조절과 원형 프로필 사진 만들기. 업로드 없이 JPG·PNG·WebP로 자르고 저장하세요.'},
  en:{home:'Free Instagram tools: bios, fancy text, symbols, photo crops and reel covers.',caption:'Add Instagram caption line breaks, keep blank lines and copy your text for free.',fonts:'Create fancy Unicode text for Instagram bios. Style English letters and digits.',symbols:'Search and copy hearts, ribbons, kaomoji and emoji for your Instagram bio.',resizer:'Resize photos or crop a profile picture. Free and private in your browser.'},
  ja:{home:'インスタの自己紹介・改行・おしゃれ文字・特殊文字・画像編集・リール表紙作成を、無料・登録なしで。',caption:'インスタの投稿文に改行・空白行を入れてコピー。文字数とハッシュタグ数も確認できます。無料・登録不要。',fonts:'英字や数字をおしゃれ文字に変換してコピペ。インスタの名前や自己紹介に。日本語の文章はそのまま残せます。',symbols:'ハート・リボン・顔文字・絵文字を検索してコピペ。インスタの自己紹介に挿入し、選んだ文章を飾り枠で囲めます。',resizer:'画像のサイズ・比率変更とプロフィール写真の丸いトリミング。アップロード不要で無料。'}
 });
