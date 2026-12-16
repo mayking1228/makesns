@@ -3,7 +3,7 @@ import {navigationItems} from './navigation';
 import {exampleGuides} from './examples';
 import {exampleSlugs} from './example-routes';
 
-export const linkPages=['caption','fonts','symbols','resizer','round-photo','reels-cover','qr-code','short-links','profile','examples','profile-bio','caption-spacing','symbol-guide','nickname','invisible-character','feed-split','feed-preview','hashtags','watermark','image-compress'] as const;
+export const linkPages=['caption','fonts','symbols','resizer','round-photo','reels-cover','qr-code','short-links','profile','examples','profile-bio','caption-spacing','symbol-guide','nickname','invisible-character','feed-split','feed-preview','hashtags','watermark','image-compress','shorts-cover','story-maker'] as const;
 export type LinkPage=typeof linkPages[number];
 // Ordered by the visitor's next task, not a site-wide popularity list.
 export const linkJourney:Record<LinkPage,readonly LinkPage[]>={
@@ -25,6 +25,8 @@ export const linkJourney:Record<LinkPage,readonly LinkPage[]>={
  'feed-split':['feed-preview','resizer','caption','reels-cover','profile','caption-spacing'],
  'feed-preview':['feed-split','hashtags','profile','caption','resizer','reels-cover'],
  hashtags:['caption','feed-preview','fonts','symbols','profile','caption-spacing'],
+ 'shorts-cover':['reels-cover','resizer','fonts','story-maker','caption','hashtags'],
+ 'story-maker':['fonts','symbols','resizer','shorts-cover','reels-cover','caption'],
  watermark:['image-compress','resizer','feed-split','reels-cover','profile','caption'],
  'image-compress':['resizer','watermark','feed-split','reels-cover','qr-code','caption'],
 };
