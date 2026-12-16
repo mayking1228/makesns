@@ -3,16 +3,16 @@ import {navigationItems} from './navigation';
 import {exampleGuides} from './examples';
 import {exampleSlugs} from './example-routes';
 
-export const linkPages=['caption','fonts','symbols','resizer','round-photo','reels-cover','qr-code','short-links','profile','examples','profile-bio','caption-spacing','symbol-guide','nickname','invisible-character'] as const;
+export const linkPages=['caption','fonts','symbols','resizer','round-photo','reels-cover','qr-code','short-links','profile','examples','profile-bio','caption-spacing','symbol-guide','nickname','invisible-character','feed-split','feed-preview'] as const;
 export type LinkPage=typeof linkPages[number];
 // Ordered by the visitor's next task, not a site-wide popularity list.
 export const linkJourney:Record<LinkPage,readonly LinkPage[]>={
  caption:['caption-spacing','invisible-character','symbols','fonts','profile','profile-bio'],
  fonts:['nickname','profile','symbols','profile-bio','caption','symbol-guide'],
  symbols:['symbol-guide','nickname','profile','fonts','caption','profile-bio'],
- resizer:['reels-cover','round-photo','caption','qr-code','profile','caption-spacing'],
+ resizer:['feed-split','feed-preview','reels-cover','round-photo','caption','profile'],
  'round-photo':['profile','resizer','profile-bio','fonts','symbols','reels-cover'],
- 'reels-cover':['resizer','caption','caption-spacing','fonts','symbols','profile'],
+ 'reels-cover':['resizer','feed-preview','caption','caption-spacing','fonts','profile'],
  'qr-code':['short-links','profile','resizer','caption','reels-cover','profile-bio'],
  'short-links':['qr-code','profile','caption','resizer','profile-bio','caption-spacing'],
  profile:['profile-bio','round-photo','fonts','symbols','caption','symbol-guide'],
@@ -22,6 +22,8 @@ export const linkJourney:Record<LinkPage,readonly LinkPage[]>={
  'symbol-guide':['symbols','profile','fonts','caption','profile-bio','caption-spacing'],
  nickname:['invisible-character','symbols','fonts','profile','symbol-guide','caption'],
  'invisible-character':['nickname','caption','symbols','fonts','caption-spacing','profile'],
+ 'feed-split':['feed-preview','resizer','caption','reels-cover','profile','caption-spacing'],
+ 'feed-preview':['feed-split','profile','caption','resizer','reels-cover','profile-bio'],
 };
 export const journeyCopy:Record<Lang,{next:string;related:string;context:string}>={
  ko:{next:'다음 작업으로 이어가세요',related:'함께 쓰면 좋은 도구와 사용 예시',context:'사용법과 예시를 확인하고 바로 편집해보세요.'},
