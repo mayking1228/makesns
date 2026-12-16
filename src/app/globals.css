@@ -134,3 +134,10 @@ html[lang=ja] .hero h1>span{white-space:nowrap}
 
 /* Thai: system Thai faces with room for stacked vowels and tone marks. Vietnamese uses the default Latin stack. */
 html[lang=th] body{font-family:Arial,"Noto Sans Thai","Leelawadee UI","Thonburi",Tahoma,sans-serif}html[lang=th] p,html[lang=th] li{line-height:1.9}html[lang=th] .tool-page-heading h1{line-height:1.4}
+
+/* Nickname generator and invisible-character page. */
+.tool-subheading{font-size:15px;margin:26px 0 12px}.tool-subheading:first-child{margin-top:0}.nickname-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}.nickname-controls .symbol-tabs{margin:0}.nickname-grid .chip-value{font-size:18px}
+.invisible-repeat{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.invisible-repeat select{width:auto!important;max-width:100%}.invisible-repeat input[type=number]{width:80px!important;margin-left:8px}.invisible-repeat .copy-chip{min-width:230px}.invisible-probe{width:100%;resize:vertical}.invisible-result{font-size:12px;color:var(--muted);min-height:20px;margin:8px 0 0}
+.platform-table{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}.platform-table th,.platform-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}.platform-table th{font-size:12px;color:var(--muted);font-weight:600}.platform-table code{font-size:12px;background:#f0f5eb;padding:2px 6px;border-radius:5px}
+@media(max-width:600px){.platform-table th,.platform-table td{padding:8px 6px;font-size:12px}}
+.nickname-grid .copy-chip.labeled .chip-value{flex:1 1 auto;min-width:0;text-align:left}.nickname-grid .chip-label{flex:0 0 auto;white-space:nowrap;font-size:11px;font-weight:400;color:var(--muted)}

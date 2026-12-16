@@ -27,7 +27,7 @@ class Page(HTMLParser):
 def file_for(url):
  u=urlsplit(url);assert u.scheme=='https' and u.netloc=='makesns.com' and not u.query and not u.fragment,url
  p=(site/u.path.lstrip('/')/'index.html').resolve();assert p.is_relative_to(site) and p.is_file(),url;return p,u.path
-rows=E.parse(site/'sitemap.xml').findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url');assert len(rows)==141,len(rows)
+rows=E.parse(site/'sitemap.xml').findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url');assert len(rows)==161,len(rows)
 titles=set();descriptions=set();seen=set();apps=0
 for row in rows:
  url=row.find('{http://www.sitemaps.org/schemas/sitemap/0.9}loc').text;assert url not in seen;seen.add(url);file,path=file_for(url);p=Page();p.feed(file.read_text());lang='en' if path=='/' else path.strip('/').split('/')[0];assert p.lang==lang and p.h1==1,(url,'language/H1')
@@ -50,10 +50,10 @@ for row in rows:
   assert 'aggregateRating' not in n and 'review' not in n and 'sameAs' not in n
   if n['@type']=='BreadcrumbList':assert len(n['itemListElement'])>=2
   if n['@type']=='WebApplication':apps+=1;assert n['offers']['price']=='0' and n['isAccessibleForFree'] is True
-assert apps==80,apps
+assert apps==100,apps
 robots=(site/'robots.txt').read_text();assert 'Sitemap: '+base+'/sitemap.xml' in robots;assert not any(l.strip()=='Disallow: /' for l in robots.splitlines())
 assert 'noindex' in (site/'404.html').read_text();image=(site/'social-card.png').read_bytes();assert image[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',image[16:24])==(1200,630)
-print('SEO 검사 통과: 141개 페이지, 언어·canonical·hreflang·소셜 메타·구조화 데이터·robots·사이트맵·공유 이미지')
+print('SEO 검사 통과: 161개 페이지, 언어·canonical·hreflang·소셜 메타·구조화 데이터·robots·사이트맵·공유 이미지')
 
 for key in ['global','ko','en','ja','es','ms','pt-BR','id','tr','vi','th']:
  image=(site/'social'/f'{key}-v7.png').read_bytes();assert image[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',image[16:24])==(1200,630),key

@@ -3,13 +3,13 @@ import {navigationItems} from './navigation';
 import {exampleGuides} from './examples';
 import {exampleSlugs} from './example-routes';
 
-export const linkPages=['caption','fonts','symbols','resizer','round-photo','reels-cover','qr-code','short-links','profile','examples','profile-bio','caption-spacing','symbol-guide'] as const;
+export const linkPages=['caption','fonts','symbols','resizer','round-photo','reels-cover','qr-code','short-links','profile','examples','profile-bio','caption-spacing','symbol-guide','nickname','invisible-character'] as const;
 export type LinkPage=typeof linkPages[number];
 // Ordered by the visitor's next task, not a site-wide popularity list.
 export const linkJourney:Record<LinkPage,readonly LinkPage[]>={
- caption:['caption-spacing','symbols','fonts','profile','reels-cover','profile-bio'],
- fonts:['profile','symbols','profile-bio','caption','symbol-guide','caption-spacing'],
- symbols:['symbol-guide','profile','fonts','caption','profile-bio','caption-spacing'],
+ caption:['caption-spacing','invisible-character','symbols','fonts','profile','profile-bio'],
+ fonts:['nickname','profile','symbols','profile-bio','caption','symbol-guide'],
+ symbols:['symbol-guide','nickname','profile','fonts','caption','profile-bio'],
  resizer:['reels-cover','round-photo','caption','qr-code','profile','caption-spacing'],
  'round-photo':['profile','resizer','profile-bio','fonts','symbols','reels-cover'],
  'reels-cover':['resizer','caption','caption-spacing','fonts','symbols','profile'],
@@ -20,6 +20,8 @@ export const linkJourney:Record<LinkPage,readonly LinkPage[]>={
  'profile-bio':['profile','round-photo','fonts','symbols','caption','symbol-guide'],
  'caption-spacing':['caption','symbols','fonts','profile','reels-cover','symbol-guide'],
  'symbol-guide':['symbols','profile','fonts','caption','profile-bio','caption-spacing'],
+ nickname:['invisible-character','symbols','fonts','profile','symbol-guide','caption'],
+ 'invisible-character':['nickname','caption','symbols','fonts','caption-spacing','profile'],
 };
 export const journeyCopy:Record<Lang,{next:string;related:string;context:string}>={
  ko:{next:'다음 작업으로 이어가세요',related:'함께 쓰면 좋은 도구와 사용 예시',context:'사용법과 예시를 확인하고 바로 편집해보세요.'},
