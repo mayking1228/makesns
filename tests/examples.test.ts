@@ -11,7 +11,7 @@ test('all localized examples have meaningful instructions, comparisons and valid
 });
 test('each examples page has bounded localized descriptions, reciprocal metadata, sitemap and breadcrumb URLs',()=>{
  for(const lang of languages)for(const slug of [undefined,...exampleSlugs]){const meta=examplesMetadata(lang,slug),path='/examples/'+(slug?slug+'/':'');assert.equal(meta.alternates.canonical,'/'+lang+path);assert.ok(meta.description.length<=80,lang+'/'+slug+': '+meta.description.length);for(const l of languages)assert.equal(meta.alternates.languages[l],'/'+l+path);assert.ok(sitemap().some(entry=>entry.url===origin+'/'+lang+path));if(slug){const crumbs=exampleBreadcrumbs(lang,slug);assert.equal(crumbs.itemListElement[2].item,origin+'/'+lang+path);}}
- assert.equal(sitemap().length,141);assert.equal(new Set(sitemap().map(e=>e.url)).size,141);
+ assert.equal(sitemap().length,161);assert.equal(new Set(sitemap().map(e=>e.url)).size,161);
 });
 test('caption sample links load only allowlisted IDs and only spacing changes between before and after',()=>{
  for(const lang of languages)for(const sample of captionExamples(lang)){assert.equal(captionExampleFromHash('#example-'+sample.id,lang)?.after,sample.after);assert.equal(sample.before.replace(/\s+/g,' '),sample.after.replace(/\s+/g,' '));assert.ok(sample.copyText.includes('\u2800'));}

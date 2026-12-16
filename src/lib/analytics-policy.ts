@@ -5,11 +5,11 @@ export type AnalyticsChoice='accepted'|'declined';
 export const analyticsPreferenceKey='makesns.analytics.v1';
 export function analyticsChoice(value:unknown):AnalyticsChoice|null{return value==='accepted'||value==='declined'?value:null;}
 export function validMeasurementId(value:unknown):value is string{return typeof value==='string'&&/^G-[A-Z0-9]{6,20}$/.test(value);}
-const toolNames=['caption','fonts','symbols','resizer','profile','reels-cover','qr-code','short-links'] as const;
+const toolNames=['caption','fonts','symbols','resizer','profile','reels-cover','qr-code','short-links','nickname','invisible-character'] as const;
 export function analyticsContext(path:string){const clean=path.split(/[?#]/)[0],parts=clean.split('/').filter(Boolean);if(parts.length===0)return {language:'entry',tool:'home',path:'/'};if(!(languageCodes as readonly string[]).includes(parts[0]))return null;if(parts[1]==='examples'){if(parts.length===2||parts.length===3&&isExampleSlug(parts[2]))return {language:parts[0],tool:'examples',path:'/'+parts.join('/')+'/'};return null;}if(parts.length>2)return null;const tool=parts[1]||'home';if(![...toolNames,'home','privacy'].includes(tool as typeof toolNames[number]))return null;return {language:parts[0],tool,path:'/'+parts.join('/')+'/'};}
 export function usageEvent(name:string,path:string,details:Record<string,unknown>={}){
  const context=analyticsContext(path);if(!context)return null;const params:Record<string,string|number>={tool_name:context.tool,ui_language:context.language};
- if(name==='copy_complete'){if(!['home','caption','fonts','symbols','profile','examples','short-links'].includes(context.tool))return null;}
+ if(name==='copy_complete'){if(!['home','caption','fonts','symbols','profile','examples','short-links','nickname','invisible-character'].includes(context.tool))return null;}
  else if(name==='qr_generate'){if(context.tool!=='qr-code')return null;}
  else if(name==='qr_download'){if(context.tool!=='qr-code'||!['png','svg'].includes(String(details.format))||![512,1024,2048].includes(Number(details.size)))return null;params.format=String(details.format);params.size=Number(details.size);}
  else if(name==='link_create'){if(context.tool!=='short-links')return null;}
