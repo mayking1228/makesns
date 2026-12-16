@@ -171,3 +171,9 @@ html[lang=th] body{font-family:Arial,"Noto Sans Thai","Leelawadee UI","Thonburi"
 .feed-phone-empty{margin:14px;width:calc(100% - 28px);min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;border:2px dashed #d8dfd3;border-radius:16px;background:#f7f9f5;color:var(--muted);font-size:13px;line-height:1.5;cursor:pointer}
 @media(max-width:800px){.feed-split-layout,.feed-preview-layout{grid-template-columns:1fr}.feed-phone{max-width:400px;margin:0 auto}}
 @media(hover:none){.feed-post-tools{opacity:1}}
+/* SNS size presets on the resizer */
+.platform-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.platform-tabs button{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:11px;font-weight:700}.platform-tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.platform-all{margin:-10px 0 20px}.platform-all .button{width:100%;white-space:normal}.platform-all .panel-note{margin-top:6px}
+.size-guide-scroll{overflow-x:auto;margin:14px 0}.size-guide table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.size-guide th,.size-guide td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.size-guide thead th{background:#f1f5ed;font-size:12px}.size-guide tbody th{background:#fafcf8;vertical-align:top}
+.before-after-pair:has(img[src*=resizer]){grid-template-columns:minmax(0,.7fr) auto minmax(0,1.3fr)}

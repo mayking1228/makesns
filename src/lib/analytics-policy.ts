@@ -1,5 +1,7 @@
 import {languageCodes} from './language-registry';
 import {isExampleSlug} from './example-routes';
+import {platforms,platformPresetIds} from './platform-sizes';
+const imagePresetIds=['square','portrait','story','landscape'];
 // This module only defines the analytics contract. It does not load Google scripts or send data.
 export type AnalyticsChoice='accepted'|'declined';
 export const analyticsPreferenceKey='makesns.analytics.v1';
@@ -17,8 +19,9 @@ export function usageEvent(name:string,path:string,details:Record<string,unknown
  else if(name==='cover_download'){if(context.tool!=='reels-cover'||!['png','jpg'].includes(String(details.format))||!['reels','grid'].includes(String(details.preset)))return null;params.format=String(details.format);params.preset=String(details.preset);}
  else if(name==='split_download'){if(context.tool!=='feed-split'||!['jpg','png'].includes(String(details.format))||!['grid','square'].includes(String(details.shape))||!Number.isInteger(details.count)||Number(details.count)<1||Number(details.count)>15)return null;params.format=String(details.format);params.shape=String(details.shape);params.file_count=Number(details.count);}
  else if(name==='preview_download'){if(context.tool!=='feed-preview'||!['tall','square'].includes(String(details.ratio))||!Number.isInteger(details.count)||Number(details.count)<1||Number(details.count)>30)return null;params.ratio=String(details.ratio);params.file_count=Number(details.count);}
+ else if(name==='platform_zip'){if(context.tool!=='resizer'||!(platforms as readonly string[]).includes(String(details.platform))||!['jpg','png','webp'].includes(String(details.format))||!Number.isInteger(details.count)||Number(details.count)<1||Number(details.count)>8||!['crop','contain'].includes(String(details.fit_mode)))return null;params.platform=String(details.platform);params.format=String(details.format);params.file_count=Number(details.count);params.fit_mode=String(details.fit_mode);}
  else if(name==='image_download'||name==='zip_download'){
-  if(context.tool!=='resizer'||!['jpg','png','webp'].includes(String(details.format))||!['square','portrait','story','landscape'].includes(String(details.preset)))return null;
+  if(context.tool!=='resizer'||!['jpg','png','webp'].includes(String(details.format))||![...imagePresetIds,...platformPresetIds].includes(String(details.preset)))return null;
   const count=name==='image_download'?1:details.count;if(typeof count!=='number'||!Number.isInteger(count)||count<1||count>5)return null;
   params.format=String(details.format);params.preset=String(details.preset);params.file_count=count;if(details.fit_mode!==undefined){if(!['crop','contain'].includes(String(details.fit_mode)))return null;params.fit_mode=String(details.fit_mode);}
  }else return null;
