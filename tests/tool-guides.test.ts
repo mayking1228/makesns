@@ -1,0 +1,14 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {qrGuide} from '../src/lib/guides/qr-code';
+import {privacyMetadata} from '../src/lib/seo';
+import {languages} from '../src/lib/site';
+
+const text=(g:typeof qrGuide[keyof typeof qrGuide])=>[g.uses.title,...g.uses.items.flat(),g.how.title,...g.how.steps,g.tips.title,...g.tips.items,g.faq.title,...g.faq.items.flat()].join('');
+test('QR guide: full sections in every language, long enough, and written per language',()=>{
+ for(const lang of languages){const g=qrGuide[lang];assert.ok(g.uses.items.length>=4&&g.how.steps.length>=4&&g.tips.items.length>=5&&g.faq.items.length>=7,lang);
+  const n=[...text(g)].length,min=['ko','ja'].includes(lang)?1500:lang==='th'?2200:2600;assert.ok(n>=min,`${lang} ${n}`);
+  for(const [q,a] of g.faq.items){assert.ok(q.trim()&&a.length>=40,lang+q);}
+  assert.match(text(g),/1[,.]?500/);assert.match(text(g),/2048/);}
+ assert.equal(new Set(languages.map(l=>qrGuide[l].faq.items[0][0])).size,languages.length);
+});
+test('privacy pages stay out of the index but keep links followable',()=>{for(const lang of languages){const m=privacyMetadata(lang);assert.deepEqual(m.robots,{index:false,follow:true});assert.equal(m.alternates.canonical,'/'+lang+'/privacy/');}});

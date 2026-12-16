@@ -207,3 +207,6 @@ html[lang=th] body{font-family:Arial,"Noto Sans Thai","Leelawadee UI","Thonburi"
 .story-palettes button{width:38px;height:38px;border-radius:50%;border:2px solid #fff;cursor:pointer}.story-palettes button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}.story-controls textarea,.story-controls input[type=number]{font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;resize:vertical}
 .story-save{align-self:flex-start}.story-preview canvas{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 14px 34px rgba(25,49,46,.18)}
 @media(max-width:800px){.story-layout{grid-template-columns:1fr}.story-preview{max-width:340px;margin:0 auto;order:-1}}
+/* Long-form tool guides */
+.tool-guide-uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tool-guide-uses h3{font-size:15px;margin:0 0 6px}.tool-guide-uses p{margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
+.tool-guide-tips{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.65}
