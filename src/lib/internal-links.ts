@@ -3,13 +3,13 @@ import {navigationItems} from './navigation';
 import {exampleGuides} from './examples';
 import {exampleSlugs} from './example-routes';
 
-export const linkPages=['caption','fonts','symbols','resizer','round-photo','reels-cover','qr-code','short-links','profile','examples','profile-bio','caption-spacing','symbol-guide','nickname','invisible-character','feed-split','feed-preview','hashtags','watermark','image-compress','shorts-cover','story-maker'] as const;
+export const linkPages=['caption','fonts','symbols','resizer','round-photo','reels-cover','qr-code','short-links','profile','examples','profile-bio','caption-spacing','symbol-guide','nickname','invisible-character','holiday-symbols','feed-split','feed-preview','hashtags','watermark','image-compress','shorts-cover','story-maker'] as const;
 export type LinkPage=typeof linkPages[number];
 // Ordered by the visitor's next task, not a site-wide popularity list.
 export const linkJourney:Record<LinkPage,readonly LinkPage[]>={
  caption:['caption-spacing','hashtags','invisible-character','symbols','fonts','profile'],
  fonts:['nickname','profile','symbols','profile-bio','caption','symbol-guide'],
- symbols:['symbol-guide','nickname','profile','fonts','caption','profile-bio'],
+ symbols:['symbol-guide','holiday-symbols','nickname','profile','fonts','caption'],
  resizer:['feed-split','image-compress','feed-preview','watermark','reels-cover','round-photo'],
  'round-photo':['profile','resizer','profile-bio','fonts','symbols','reels-cover'],
  'reels-cover':['resizer','feed-preview','caption','caption-spacing','fonts','profile'],
@@ -20,7 +20,8 @@ export const linkJourney:Record<LinkPage,readonly LinkPage[]>={
  'profile-bio':['profile','round-photo','fonts','symbols','caption','symbol-guide'],
  'caption-spacing':['caption','symbols','fonts','profile','reels-cover','symbol-guide'],
  'symbol-guide':['symbols','profile','fonts','caption','profile-bio','caption-spacing'],
- nickname:['invisible-character','symbols','fonts','profile','symbol-guide','caption'],
+ nickname:['invisible-character','symbols','holiday-symbols','fonts','profile','caption'],
+ 'holiday-symbols':['symbols','nickname','story-maker','caption','fonts','profile'],
  'invisible-character':['nickname','caption','symbols','fonts','caption-spacing','profile'],
  'feed-split':['feed-preview','resizer','caption','reels-cover','profile','caption-spacing'],
  'feed-preview':['feed-split','hashtags','profile','caption','resizer','reels-cover'],
