@@ -9,6 +9,8 @@ import {resizerGuide} from '../src/lib/guides/resizer';
 import {reelsCoverGuide} from '../src/lib/guides/reels-cover';
 import {examplesIndexGuide} from '../src/lib/guides/examples-index';
 import {captionExampleGuide,symbolsExampleGuide} from '../src/lib/guides/examples-pages';
+import {storyGuide,watermarkGuide} from '../src/lib/guides/story-watermark';
+import {feedSplitGuide,feedPreviewGuide,compressGuide} from '../src/lib/guides/feed-compress';
 import {privacyMetadata} from '../src/lib/seo';
 import {languages} from '../src/lib/site';
 
@@ -28,7 +30,7 @@ test('short-links guide: full sections, long enough, and only claims the real op
  assert.equal(new Set(languages.map(l=>shortLinksGuide[l].faq.items[0][0])).size,languages.length);
 });
 /* Pages that already carried their own steps and questions get a shorter supplementary guide (scale < 1). */
-for(const [name,guide,marks,minFaq,scale] of [['fonts',fontsGuide,[/26/,/500/],7,1],['symbols',symbolsGuide,[/1[,.]?596/,/24/,/500/],7,1],['profile',profileGuide,[/13/,/150/],7,1],['caption',captionGuide,[/U\+2800/,/10[,.]000/],6,0.66],['resizer',resizerGuide,[/ZIP/,/HEIC/],6,0.66],['reels-cover',reelsCoverGuide,[/9:16/,/3:4/,/PNG/],5,0.66],['examples',examplesIndexGuide,[/13/],6,0.8],['caption-example',captionExampleGuide,[/📍/],5,0.45],['symbols-example',symbolsExampleGuide,[/☆/],5,0.45]] as const){
+for(const [name,guide,marks,minFaq,scale] of [['fonts',fontsGuide,[/26/,/500/],7,1],['symbols',symbolsGuide,[/1[,.]?596/,/24/,/500/],7,1],['profile',profileGuide,[/13/,/150/],7,1],['caption',captionGuide,[/U\+2800/,/10[,.]000/],6,0.66],['resizer',resizerGuide,[/ZIP/,/HEIC/],6,0.66],['reels-cover',reelsCoverGuide,[/9:16/,/3:4/,/PNG/],5,0.66],['examples',examplesIndexGuide,[/13/],6,0.8],['caption-example',captionExampleGuide,[/📍/],5,0.45],['symbols-example',symbolsExampleGuide,[/☆/],5,0.45],['story-maker',storyGuide,[/1080×1920/,/160/],5,0.55],['watermark',watermarkGuide,[/60/,/20/],5,0.55],['feed-split',feedSplitGuide,[/1080×1440/,/ZIP/],5,0.55],['feed-preview',feedPreviewGuide,[/30/,/PNG/],5,0.55],['image-compress',compressGuide,[/WebP/,/KB/],5,0.55]] as const){
  test(name+' guide: full sections, long enough, written per language',()=>{
   for(const lang of languages){const g=guide[lang];assert.ok(g.uses.items.length>=4&&(g.how?.steps.length??4)>=4&&g.tips.items.length>=5&&g.faq.items.length>=minFaq,lang);
    const n=[...text(g)].length,min=(['ko','ja'].includes(lang)?1500:lang==='th'?2200:2600)*scale;assert.ok(n>=min,`${name} ${lang} ${n}`);
