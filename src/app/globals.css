@@ -210,3 +210,5 @@ html[lang=th] body{font-family:Arial,"Noto Sans Thai","Leelawadee UI","Thonburi"
 /* Long-form tool guides */
 .tool-guide-uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tool-guide-uses h3{font-size:15px;margin:0 0 6px}.tool-guide-uses p{margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
 .tool-guide-tips{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.65}
+
+.about-page section{margin-top:34px}.about-page h2{font-size:22px;margin-bottom:12px}.about-lead{font-size:17px!important;color:var(--ink)!important}.about-page .search-tips li{font-size:15px;line-height:1.9}.about-sites{list-style:none;padding:0;margin:14px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.about-sites a{display:flex;align-items:center;gap:8px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:14px}.about-sites a span{font-weight:400;color:var(--muted);font-size:12px;margin-left:auto}.about-sites a:hover{border-color:#a9c58f}@media(max-width:600px){.about-sites{grid-template-columns:1fr}}
