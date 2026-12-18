@@ -45,6 +45,8 @@ jobs:
           pnpm test
           python3 -m unittest discover -s deploy/tests -v
       - name: Build and check static website
+        env:
+          MAKESNS_INCLUDE_LINKS: ${{ vars.MAKESNS_LINKS_DEPLOY == 'true' && '1' || '0' }}
         run: |
           pnpm build
           python3 scripts/check-site-labels.py out
@@ -65,4 +67,4 @@ jobs:
           ssh -T -p 22 -i "$key_dir/key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$key_dir/known_hosts" -o ConnectTimeout=10 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 makesns-deploy@139.162.84.156 deploy < "$RUNNER_TEMP/makesns-ci.tar.gz"
       - name: Record deployed revision
         run: |
-          printf 'MakeSNS static deployment verified: `%s`\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          printf 'MakeSNS deployment verified: `%s`\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for MakeSNS short-link files from the GitHub deploy account
+
+[Path]
+PathExists=/var/lib/makesns-links-incoming/request.json
+Unit=makesns-links-update.service
+
+[Install]
+WantedBy=multi-user.target

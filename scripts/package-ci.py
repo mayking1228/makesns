@@ -1,4 +1,7 @@
-"""Create a static-only deployment artifact; never include source/runtime data."""
+"""Create the deployment artifact: the static site, plus the short-link service
+files only when MAKESNS_INCLUDE_LINKS=1 (the server must run
+deploy/setup-links-autodeploy.sh first). Never include data or secrets."""
+import os
 from pathlib import Path
 import hashlib
 import json
@@ -25,7 +28,15 @@ with tempfile.TemporaryDirectory(prefix='makesns-ci-') as scratch:
             raise SystemExit('Build contains a symlink')
         if path.is_file():
             hashes[str(path.relative_to(root / 'site'))] = hashlib.sha256(path.read_bytes()).hexdigest()
-    (root / 'manifest.json').write_text(json.dumps({'schema': 1, 'revision': revision, 'files': hashes}, sort_keys=True) + '\n')
+    manifest = {'schema': 1, 'revision': revision, 'files': hashes}
+    if os.environ.get('MAKESNS_INCLUDE_LINKS') == '1':
+        (root / 'links').mkdir()
+        manifest['links'] = {}
+        for name in ('server.mjs', 'manage.mjs'):
+            data = (repo / 'services/links' / name).read_bytes()
+            (root / 'links' / name).write_bytes(data)
+            manifest['links'][name] = hashlib.sha256(data).hexdigest()
+    (root / 'manifest.json').write_text(json.dumps(manifest, sort_keys=True) + '\n')
     def mode(info):
         info.uid = info.gid = 0
         info.uname = info.gname = ''
@@ -34,4 +45,4 @@ with tempfile.TemporaryDirectory(prefix='makesns-ci-') as scratch:
     with tarfile.open(artifact, 'w:gz') as tar:
         for path in sorted(root.iterdir()):
             tar.add(path, arcname=path.name, filter=mode)
-print('Static artifact:', artifact.name, len(hashes), 'files, revision', revision)
+print('Static artifact:', artifact.name, len(hashes), 'files, revision', revision, '+ short-link service' if 'links' in manifest else '(site only)')
