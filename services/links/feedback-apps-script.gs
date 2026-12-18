@@ -1,10 +1,9 @@
-/**
- * MakeSNS feature requests → Google Sheet.
- * Paste into Extensions → Apps Script of the sheet that should receive requests,
- * replace SECRET with the value printed by deploy/setup-feedback.sh, then
- * Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).
- * Only the makesns.com server knows SECRET; browsers never call this directly.
- */
+/** @OnlyCurrentDoc */
+// MakeSNS 기능 요청 → 이 시트의 '기능 요청' 탭에 한 줄씩 추가합니다.
+// 붙여 넣을 때 이 첫 줄부터 전부 복사하세요. @OnlyCurrentDoc이 없으면 Google이
+// 시트 전체 권한으로 보고 "This app is blocked"로 막을 수 있습니다.
+// SECRET에는 deploy/setup-feedback.sh가 출력한 값을 넣고, 배포는
+// 웹 앱(실행: 나, 액세스: 모든 사용자). 브라우저는 이 주소를 직접 부르지 않습니다.
 const SECRET = 'PASTE_SECRET_HERE';
 const SHEET_NAME = '기능 요청';
 
