@@ -46,7 +46,7 @@ jobs:
           python3 -m unittest discover -s deploy/tests -v
       - name: Build and check static website
         env:
-          MAKESNS_INCLUDE_LINKS: ${{ vars.MAKESNS_LINKS_DEPLOY == 'true' && '1' || '0' }}
+          MAKESNS_INCLUDE_LINKS: ${{ vars.MAKESNS_LINKS_DEPLOY == 'false' && '0' || '1' }}
         run: |
           pnpm build
           python3 scripts/check-site-labels.py out
