@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Root-installed forced SSH command. Only installs validated static artifacts."""
+"""Root-installed forced SSH command. Installs validated static artifacts and hands
+short-link service files to a separate root updater (no sudo or service rights here)."""
 import fcntl
 import hashlib
 import json
@@ -21,6 +22,9 @@ BASE = Path('/opt/makesns')
 MAX_ARCHIVE = 64 * 1024 * 1024
 MAX_TOTAL = 256 * 1024 * 1024
 LANGS = ('en', 'ko', 'ja', 'es', 'ms', 'pt-BR', 'id', 'tr', 'vi', 'th')
+LINK_FILES = ('server.mjs', 'manage.mjs')
+LINKS_INCOMING = Path('/var/lib/makesns-links-incoming')
+LINKS_WAIT = 150
 
 class DeployError(Exception):
     pass
@@ -50,7 +54,7 @@ def unpack(archive, destination):
             seen.add(name)
             require(member.isdir() or member.isreg(), 'Links and special files are forbidden')
             require(not getattr(member, 'sparse', None), 'Sparse files are forbidden')
-            require(path.parts[0] == 'site' or name == 'manifest.json', 'Unexpected artifact entry')
+            require(path.parts[0] == 'site' or name == 'manifest.json' or name == 'links' or (len(path.parts) == 2 and path.parts[0] == 'links' and path.parts[1] in LINK_FILES), 'Unexpected artifact entry')
             target = destination.joinpath(*path.parts)
             if member.isdir():
                 target.mkdir(parents=True, exist_ok=True)
@@ -81,6 +85,17 @@ def unpack(archive, destination):
             require((site / lang / suffix).is_file(), 'Incomplete language artifact')
     require((site / 'sitemap.xml').is_file() and (site / 'robots.txt').is_file(), 'Missing search metadata')
     require(json.loads((site / 'deploy-version.json').read_text()) == {'revision': manifest['revision']}, 'Revision metadata mismatch')
+    links = destination / 'links'
+    present = {f.name for f in links.iterdir()} if links.is_dir() else set()
+    expected = manifest.get('links')
+    if expected is None:
+        require(not present, 'Unlisted short link files')
+    else:
+        require(isinstance(expected, dict) and set(expected) == present and present <= set(LINK_FILES) and 'server.mjs' in present, 'Short link file set mismatch')
+        for name, value in expected.items():
+            require(isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value), 'Invalid short link checksum')
+            require((links / name).stat().st_size <= 1024 * 1024, 'Short link file too large')
+            require(digest((links / name).read_bytes()) == value, 'Short link checksum mismatch: ' + name)
     return manifest
 
 class Assets(HTMLParser):
@@ -140,7 +155,35 @@ def verify(site, manifest, fetch):
     fetch('entercrews.net', '/login', False)
     require(json.loads(fetch('makesns.com', '/api/short-links/health', False)).get('ok') is True, 'Short link service health check failed')
 
-def deploy(archive, base=BASE, fetch=fetch_url):
+def request_links_update(source, manifest, incoming=LINKS_INCOMING, wait=LINKS_WAIT, sleep=time.sleep):
+    """Hand verified short-link files to the root updater and wait for its result."""
+    require(incoming.is_dir() and not incoming.is_symlink(), 'Short link update folder is missing. Run deploy/setup-links-autodeploy.sh once on the server.')
+    revision = manifest['revision']
+    for name in ('request.json', 'status.json', *LINK_FILES):
+        (incoming / name).unlink(missing_ok=True)
+    for name in manifest['links']:
+        with (incoming / name).open('xb') as out:
+            out.write((source / name).read_bytes())
+        (incoming / name).chmod(0o644)
+    temporary = incoming / ('.request-' + str(os.getpid()))
+    temporary.write_text(json.dumps({'revision': revision, 'files': manifest['links'], 'requested_at': int(time.time())}) + '\n')
+    temporary.chmod(0o644)
+    os.replace(temporary, incoming / 'request.json')
+    status_path = incoming / 'status.json'
+    for _ in range(int(wait)):
+        if status_path.is_file() and not status_path.is_symlink():
+            try:
+                status = json.loads(status_path.read_text())
+            except ValueError:
+                status = {}
+            if status.get('revision') == revision:
+                require(status.get('ok') is True, 'Short link service update failed: ' + str(status.get('message', 'unknown'))[:300])
+                print('단축 링크 서비스: ' + str(status.get('message', 'ok'))[:300], flush=True)
+                return status
+        sleep(1)
+    raise DeployError('Short link service update did not finish in time. Check: journalctl -u makesns-links-update.service')
+
+def deploy(archive, base=BASE, fetch=fetch_url, links_update=request_links_update):
     require((base / '.makesns-static').is_file(), 'Existing static site marker missing')
     current = base / 'current'
     require(current.is_symlink(), 'Current site is not a symlink')
@@ -177,6 +220,8 @@ def deploy(archive, base=BASE, fetch=fetch_url):
             raise
         print('MakeSNS 배포 완료: ' + manifest['revision'], flush=True)
         print('이전 사이트 보존: ' + str(previous), flush=True)
+        if manifest.get('links'):
+            links_update(payload / 'links', manifest)
         return manifest['revision']
 
 def timeout_handler(signum, frame):

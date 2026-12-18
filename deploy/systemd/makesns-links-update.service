@@ -1,0 +1,10 @@
+[Unit]
+Description=Update the MakeSNS short-link service from a verified GitHub deploy
+After=network.target
+
+[Service]
+Type=oneshot
+User=root
+UMask=0022
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/makesns-github-deploy/update-links.py
+TimeoutStartSec=180
